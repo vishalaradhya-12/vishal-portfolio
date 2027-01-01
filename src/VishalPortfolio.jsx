@@ -402,7 +402,7 @@ function Hero() {
       />
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.25fr_0.75fr]">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.3fr_0.7fr]">
           <div>
             <Motion.div
               initial={{ opacity: 0, y: 18 }}
@@ -420,12 +420,19 @@ function Hero() {
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 font-serif text-[clamp(3.2rem,9vw,6.2rem)] font-medium leading-[0.98] tracking-tight"
+              className="mt-7 whitespace-nowrap font-serif text-[clamp(2.15rem,6.2vw,4.4rem)] font-medium leading-[1.05] tracking-tight"
             >
-              Vishal
-              <br />
-              <span className="gold-text italic">Aradhya</span> JC
+              Vishal <span className="gold-text italic">Aradhya</span> JC
             </Motion.h1>
+            <Motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-5 flex items-center gap-4 font-serif text-xl italic text-[var(--muted)] md:text-2xl"
+            >
+              <span className="h-px w-12 shrink-0 bg-[var(--gold)]" aria-hidden="true" />
+              Business / Data Analyst — Retail &amp; E-commerce
+            </Motion.p>
 
             <Motion.p
               initial={{ opacity: 0, y: 26 }}
