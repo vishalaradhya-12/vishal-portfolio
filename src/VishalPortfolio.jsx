@@ -41,6 +41,7 @@ const MARQUEE = [
 const skills = [
   {
     group: "Analytics & BI",
+    note: "Dashboards executives actually open.",
     icon: BarChart3,
     items: [
       "Power BI (DAX), Tableau, AWS QuickSight",
@@ -51,6 +52,7 @@ const skills = [
   },
   {
     group: "Data & Engineering",
+    note: "Clean data, modelled once, trusted everywhere.",
     icon: Database,
     items: [
       "SQL, Python (pandas, NumPy)",
@@ -61,6 +63,7 @@ const skills = [
   },
   {
     group: "ML & GenAI",
+    note: "Models and AI products, shipped to production.",
     icon: Cpu,
     items: [
       "scikit-learn, XGBoost, forecasting",
@@ -71,6 +74,7 @@ const skills = [
   },
   {
     group: "Retail Domain",
+    note: "The merchandising questions behind the numbers.",
     icon: Workflow,
     items: [
       "Inventory & merchandising analytics",
@@ -266,7 +270,10 @@ function TopNav() {
   }, [dark]);
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      if (window.scrollY < 240) setActive("");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -620,12 +627,12 @@ function Skills() {
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {skills.map((s, i) => (
           <Reveal key={s.group} delay={i * 0.08} className="h-full">
-            <article className="glass card-hover h-full rounded-[1.5rem] p-6">
+            <article className="glass card-hover flex h-full flex-col rounded-[1.5rem] p-6">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--gold-soft)] text-[var(--gold)]">
                 <s.icon className="h-5 w-5" />
               </span>
               <h3 className="mt-5 font-serif text-xl font-medium">{s.group}</h3>
-              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--muted)]">
+              <ul className="mt-4 flex-1 space-y-2.5 text-sm leading-relaxed text-[var(--muted)]">
                 {s.items.map((it) => (
                   <li key={it} className="flex items-start gap-2.5">
                     <span className="mt-[7px] h-1 w-1 shrink-0 rotate-45 bg-[var(--gold)]" aria-hidden="true" />
@@ -633,6 +640,9 @@ function Skills() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 border-t border-[var(--line)] pt-4 font-serif text-[15px] italic text-[var(--gold)]">
+                {s.note}
+              </p>
             </article>
           </Reveal>
         ))}
@@ -667,24 +677,24 @@ function Experience() {
                   </span>
                 )}
               </div>
-              <h3 className="mt-4 font-serif text-2xl font-medium md:text-3xl">
-                {exp.title}
-                <span className="mt-1 block text-lg italic text-[var(--gold)] md:mt-0 md:inline md:text-2xl">
-                  {"  "}@ {exp.company}
-                </span>
-              </h3>
-              <ul className="mt-5 max-w-3xl space-y-3 leading-relaxed text-[var(--muted)]">
-                {exp.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-3.5">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--gold)]" aria-hidden="true" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {exp.tags.map((t) => (
-                  <Tag key={t}>{t}</Tag>
-                ))}
+              <div className="mt-4 grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+                <div>
+                  <h3 className="font-serif text-2xl font-medium leading-snug md:text-3xl">{exp.title}</h3>
+                  <p className="mt-2 font-serif text-lg italic text-[var(--gold)]">@ {exp.company}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {exp.tags.map((t) => (
+                      <Tag key={t}>{t}</Tag>
+                    ))}
+                  </div>
+                </div>
+                <ul className="space-y-3.5 leading-relaxed text-[var(--muted)] lg:pt-1.5">
+                  {exp.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-3.5">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--gold)]" aria-hidden="true" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </article>
           </Reveal>
@@ -697,7 +707,7 @@ function Experience() {
 function Projects() {
   return (
     <Section id="projects" index="04" eyebrow="Projects" title={<>Built, shipped, <span className="gold-text italic">measured</span></>}>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p, i) => {
           const card = (
             <article
@@ -712,41 +722,51 @@ function Projects() {
                   aria-hidden="true"
                 />
               )}
-              <div className="relative">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--gold)]">{p.kicker}</p>
-                <h3 className={`mt-3 font-serif font-medium leading-snug ${p.featured ? "text-3xl" : "text-[1.35rem]"}`}>
-                  {p.name}
-                </h3>
-                <p className="mt-3.5 leading-relaxed text-[var(--muted)]">{p.summary}</p>
-                <ul className="mt-5 space-y-2.5 text-sm">
-                  {p.impact.map((line) => (
-                    <li key={line} className="flex items-start gap-3">
-                      <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gold)]" />
-                      <span className="font-medium">{line}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex flex-wrap items-center gap-2">
-                  {p.stack.map((s) => (
-                    <Tag key={s}>{s}</Tag>
-                  ))}
+              <div className={`relative ${p.featured ? "grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14" : ""}`}>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--gold)]">{p.kicker}</p>
+                  <h3 className={`mt-3 font-serif font-medium leading-snug ${p.featured ? "text-3xl md:text-4xl" : "text-[1.35rem]"}`}>
+                    {p.name}
+                  </h3>
+                  <p className="mt-3.5 leading-relaxed text-[var(--muted)]">{p.summary}</p>
+                  {p.featured && p.link && (
+                    <a href={p.link} target="_blank" rel="noreferrer" className={`${btnPrimary} mt-8`}>
+                      {p.linkLabel}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
                 </div>
-                {p.link && (
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--gold)]"
-                  >
-                    {p.linkLabel}
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                )}
+                <div className={p.featured ? "rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 backdrop-blur" : ""}>
+                  <ul className={`${p.featured ? "" : "mt-5"} space-y-2.5 text-sm`}>
+                    {p.impact.map((line) => (
+                      <li key={line} className="flex items-start gap-3">
+                        <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gold)]" />
+                        <span className="font-medium">{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6 flex flex-wrap items-center gap-2">
+                    {p.stack.map((s) => (
+                      <Tag key={s}>{s}</Tag>
+                    ))}
+                  </div>
+                  {!p.featured && p.link && (
+                    <a
+                      href={p.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--gold)]"
+                    >
+                      {p.linkLabel}
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           );
           return (
-            <Reveal key={p.name} delay={Math.min(i * 0.08, 0.24)} className={p.featured ? "md:col-span-2" : "h-full"}>
+            <Reveal key={p.name} delay={Math.min(i * 0.08, 0.24)} className={p.featured ? "md:col-span-2 lg:col-span-3" : "h-full"}>
               {p.featured ? (
                 <div className="h-full rounded-[1.6rem] bg-gradient-to-br from-[#b98f45] via-[var(--line)] to-[#17473a] p-[1.5px]">
                   {card}
