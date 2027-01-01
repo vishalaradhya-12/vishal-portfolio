@@ -1,80 +1,97 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { 
-  Github, Linkedin, Mail, Download, Moon, SunMedium, ArrowRight, ExternalLink, 
-  LineChart, Database, BarChart3, Cpu, FlaskConical, Workflow, BadgeCheck, Link2
+import {
+  Github, Linkedin, Mail, Download, Moon, SunMedium, ArrowRight, ExternalLink,
+  LineChart, Database, BarChart3, Cpu, FlaskConical, Workflow, BadgeCheck, MapPin
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-// ---- Helper data (edit these) ----
+// ---- Helper data ----
 const LINKS = {
-  github: "https://github.com/vishal-aradhya", // TODO: replace
-  linkedin: "https://www.linkedin.com/in/vishal-aradhya/", // TODO: replace
+  github: "https://github.com/vishalaradhya-12",
+  linkedin: "https://www.linkedin.com/in/vishal-aradhya/",
   email: "mailto:vishalaradhya12@gmail.com",
-  resume: "#", // TODO: replace with your resume file link
+  resume: "/Vishal_Aradhya_JC_Resume.pdf",
 };
 
 const skills = [
   {
-    group: "Data Engineering",
-    icon: <Database className="h-5 w-5" />,
-    items: [
-      "SQL (MySQL, PostgreSQL)",
-      "AWS Redshift, S3, Glue",
-      "Airflow (ETL orchestration)",
-      "Apache Spark",
-      "Snowflake",
-    ],
-  },
-  {
     group: "Analytics & BI",
     icon: <BarChart3 className="h-5 w-5" />,
     items: [
-      "Power BI, Tableau, AWS QuickSight",
-      "Excel (Pivot, VBA)",
-      "A/B Testing & Experimentation",
-      "KPI Design & Dashboards",
+      "Power BI (DAX), Tableau, AWS QuickSight",
+      "Advanced Excel (Pivot Tables, VBA)",
+      "KPI reporting & dashboard automation",
+      "A/B testing & experimentation",
     ],
   },
   {
-    group: "Data Science / ML",
+    group: "Data & Engineering",
+    icon: <Database className="h-5 w-5" />,
+    items: [
+      "SQL, Python (pandas, NumPy)",
+      "AWS Redshift, S3",
+      "Azure Data Lake, Azure SQL, MySQL",
+      "Data modelling & ETL",
+    ],
+  },
+  {
+    group: "ML & GenAI",
     icon: <Cpu className="h-5 w-5" />,
     items: [
-      "Python (pandas, NumPy, scikit-learn)",
-      "XGBoost, Forecasting",
-      "NLP (spaCy, NLTK)",
-      "Statistics & Hypothesis Testing",
+      "scikit-learn, XGBoost, forecasting",
+      "NLP (spaCy, NLTK, LSTM)",
+      "LangChain, OpenAI API, Gemini",
+      "LLM analytics & AI products",
     ],
   },
   {
-    group: "Process & Collaboration",
+    group: "Retail Domain",
     icon: <Workflow className="h-5 w-5" />,
-    items: ["Agile, Jira", "Stakeholder Management", "SOPs & Audits", "Root Cause Analysis"],
+    items: [
+      "Inventory & merchandising analytics",
+      "Sales velocity, stock ageing, sell-through",
+      "Demand analysis & assortment gaps",
+      "Root cause analysis, stakeholder management",
+    ],
   },
 ];
 
 const experience = [
   {
-    title: "Analytics & Quality Specialist – LMAQ (RDR Program)",
-    company: "Amazon",
-    period: "Nov 2023 – Present",
+    title: "Senior Executive – Analytics",
+    company: "Titan Company Ltd (Jewellery Division)",
+    period: "Nov 2025 – Present",
     bullets: [
-      "Built QuickSight dashboards on Redshift/S3 to track delivery failures due to business-hour mismatches; exceeded SLA, productivity, and quality by ~20%.",
-      "Automated SQL checks that boosted data accuracy by ~25% and surfaced exceptions within SOPs, improving workflow efficiency by 15%.",
-      "Conducted 500+ manual audits with a 95% resolution rate for outliers and exceptions; proactively flagged process gaps for product/ops teams.",
+      "Identified ₹1.2 Cr of excess inventory and working-capital opportunities through SKU-level sales velocity, ageing and stock-cover analysis across 25K+ SKUs, helping merchandising teams prioritise liquidation and stock redistribution.",
+      "Improved inventory turnover by 12% by identifying slow-moving jewellery designs, analysing demand patterns and recommending data-driven replenishment and stock allocation strategies.",
+      "Uncovered ₹2 Cr in potential sales by identifying high-demand designs with recurring stock shortages and assortment gaps, lifting top-design availability by 10%.",
+      "Reduced excess inventory exposure by 15% through product-level sell-through and ageing analysis, supporting assortment rationalisation and better alignment between inventory investment and customer demand.",
     ],
-    tags: ["AWS", "Redshift", "QuickSight", "SQL", "Ops Analytics"],
+    tags: ["Inventory Analytics", "Merchandising", "SQL", "Power BI", "Python"],
   },
   {
-    title: "Data Analyst Intern",
-    company: "Altair Engineering",
-    period: "Aug 2022 – Aug 2023",
+    title: "Data Analyst",
+    company: "Amazon",
+    period: "Nov 2023 – Nov 2025",
     bullets: [
-      "Extracted sentiment from 200K+ customer reviews using NLP; helped sellers identify improvements, lifting CSAT by ~15% and cutting negative feedback by ~10%.",
-      "Enabled 30% faster decision-making via word-cloud dashboards and real-time KPI views; built a KPI dashboard saving ~30 hours of manual reporting.",
-      "Led cross‑team requirement gathering and delivered robust analytics pipelines for insights at scale.",
+      "Analysed Repeat Defect Rate (RDR) trends to identify inefficiencies in business hours and SOPs, driving a 15% improvement in operational efficiency.",
+      "Built predictive models using scikit-learn and XGBoost to forecast repeat delivery failures, reducing delays by proactively flagging high-risk routes.",
+      "Designed and deployed Amazon QuickSight dashboards on AWS Redshift and S3 for real-time monitoring of Last Mile delivery quality and audit outcomes.",
+      "Automated SQL-based data validation and anomaly detection checks, improving data accuracy, consistency and reporting reliability by 25%.",
+    ],
+    tags: ["AWS", "Redshift", "QuickSight", "SQL", "XGBoost", "Ops Analytics"],
+  },
+  {
+    title: "Data Science Intern",
+    company: "Altair Engineering",
+    period: "Aug 2022 – Jul 2023",
+    bullets: [
+      "Performed sentiment analysis on 200K+ customer reviews using NLP (NLTK, spaCy, LSTM) and built word-cloud dashboards to surface pain points, helping reduce negative feedback by 10%.",
+      "Ran root cause analysis and correlation modelling using statistical methods, leading to a 15% increase in customer satisfaction scores.",
+      "Built Python (pandas, NumPy) and Power BI analytics pipelines for reliable, repeatable reporting.",
     ],
     tags: ["Python", "NLP", "Power BI", "pandas"],
   },
@@ -83,8 +100,8 @@ const experience = [
     company: "Gallagher",
     period: "2021 – 2022",
     bullets: [
-      "Created and distributed RFP packages; analyzed proposals/rejections to inform decisions.",
-      "Cross‑trained in Contract Requesting; ensured error‑free submissions to the market.",
+      "Created and distributed RFP packages; analysed proposals and rejections to inform decisions.",
+      "Cross-trained in Contract Requesting; ensured error-free submissions to the market.",
     ],
     tags: ["Operations", "Documentation", "Quality"],
   },
@@ -92,34 +109,60 @@ const experience = [
 
 const projects = [
   {
+    name: "ResuCraft AI",
+    summary:
+      "An ATS resume builder, parser and job-description tailoring product I built and shipped end to end — upload a resume in any format, edit it inline like a document, tailor it honestly to a JD, and export a clean ATS-ready PDF/DOCX. Includes cover letters, saved versions, application tracking and interview prep.",
+    impact: [
+      "Live product with AI-assisted parsing and JD tailoring",
+      "Benchmark-tested parser, editor shell and export quality",
+    ],
+    stack: ["JavaScript", "Gemini AI", "ATS Parsing", "Vercel"],
+    link: "https://resucraftai.vercel.app",
+    linkLabel: "Visit live product",
+  },
+  {
+    name: "GenAI Retail Analytics & Autonomous Demand Forecasting Engine",
+    summary:
+      "LLM-powered analytics copilot (Lead Architect & Developer) that converts executive natural-language prompts into optimised SQL over 500K+ transactions, with XGBoost demand forecasting and dynamic replenishment triggers.",
+    impact: [
+      "Reduced ad-hoc reporting turnaround by 65%",
+      "Improved stock availability by 14% across 30K+ SKUs",
+    ],
+    stack: ["Python", "LangChain", "OpenAI API", "SQL", "AWS", "Power BI", "XGBoost"],
+    link: null,
+  },
+  {
+    name: "RDR Delivery Failure Prediction (Amazon, internal)",
+    summary:
+      "Classification model to flag likely repeat delivery failures caused by business-hour mismatches, enabling proactive outreach before the delivery attempt.",
+    impact: ["Early warning for high-risk routes", "Fed QuickSight monitoring for Last Mile quality"],
+    stack: ["Python", "XGBoost", "Redshift", "QuickSight"],
+    link: null,
+  },
+  {
     name: "Music Popularity Prediction",
     summary:
-      "Built a model to predict song success using audio/meta features; delivered insights on feature importance to guide content strategy.",
-    impact: ["Improved hit-rate prediction vs baseline", "Actionable factors identified"],
+      "Model to predict song success from audio and metadata features, with feature-importance insights to guide content strategy.",
+    impact: ["Improved hit-rate prediction vs baseline", "Actionable success factors identified"],
     stack: ["Python", "pandas", "scikit-learn", "Matplotlib"],
-    link: "#",
-  },
-  {
-    name: "AI Image Caption Recommendation",
-    summary:
-      "CNN + NLP pipeline for image-based captioning; generated relevant, context-aware captions for social content.",
-    impact: ["Automated caption suggestions", "Higher engagement potential"],
-    stack: ["TensorFlow", "Keras", "OpenCV", "NLP"],
-    link: "#",
-  },
-  {
-    name: "RDR Delivery Failure Prediction (Internal)",
-    summary:
-      "Prototyped classification model (XGBoost) to flag likely delivery failures due to business-hour mismatches to enable proactive outreach.",
-    impact: ["Early-warning for high-risk stops", "Foundation for rule-based mitigation"],
-    stack: ["Python", "XGBoost", "Redshift", "QuickSight"],
-    link: "#", // keep private if needed
+    link: "https://github.com/vishalaradhya-12/music-popularity-prediction",
+    linkLabel: "View on GitHub",
   },
 ];
 
+const impact = [
+  { value: "₹1.2 Cr", label: "Excess inventory & working-capital opportunities identified at Titan across 25K+ SKUs" },
+  { value: "₹2 Cr", label: "Potential sales uncovered from stock shortages and assortment gaps; top-design availability up 10%" },
+  { value: "+12%", label: "Inventory turnover improvement from slow-mover and demand-pattern analysis" },
+  { value: "−15%", label: "Excess inventory exposure through sell-through and ageing analysis" },
+  { value: "+25%", label: "Data accuracy and reporting reliability from automated SQL validation at Amazon" },
+  { value: "−65%", label: "Ad-hoc reporting turnaround with the GenAI retail analytics copilot" },
+];
+
 const certs = [
-  { name: "Microsoft Certified: Power BI Data Analyst Associate (PL‑300)" },
-  { name: "RapidMiner Data Engineering Associate – Professional Certificate" },
+  { name: "Microsoft Certified: Power BI Data Analyst Associate (PL-300)", badge: "Certified" },
+  { name: "M.Tech in Big Data Analytics", badge: "Education" },
+  { name: "RapidMiner Data Engineering Associate – Professional Certificate", badge: "Certified" },
 ];
 
 // ---- Small UI helpers ----
@@ -153,7 +196,7 @@ function TopNav() {
     { href: "#skills", label: "Skills" },
     { href: "#experience", label: "Experience" },
     { href: "#projects", label: "Projects" },
-    { href: "#dashboards", label: "Dashboards" },
+    { href: "#impact", label: "Impact" },
     { href: "#certs", label: "Certifications" },
     { href: "#contact", label: "Contact" },
   ];
@@ -189,13 +232,18 @@ function Hero() {
       <div className="relative max-w-6xl mx-auto px-4 py-20 md:py-28">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs md:text-sm bg-white/70 dark:bg-neutral-900/70 border-neutral-200 dark:border-neutral-800">
-            <BadgeCheck className="h-4 w-4" /> Microsoft Certified (PL‑300)
+            <BadgeCheck className="h-4 w-4" /> Senior Executive – Analytics @ Titan · Microsoft Certified (PL-300)
           </div>
           <h1 className="mt-6 text-4xl md:text-6xl font-bold leading-tight tracking-tight">
-            Vishal Aradhya
+            Vishal Aradhya JC
           </h1>
           <p className="mt-4 text-lg md:text-xl text-neutral-700 dark:text-neutral-300">
-            Data Analyst/Engineer who turns messy data into clear decisions. I build reliable pipelines, insightful dashboards, and practical ML models.
+            Business / Data Analyst with 3+ years in retail and e-commerce analytics at Titan and Amazon,
+            specialising in inventory, merchandising and sales analytics. I turn SKU-level data into
+            working-capital, availability and growth decisions — with SQL, Python, Power BI and GenAI.
+          </p>
+          <p className="mt-3 text-sm md:text-base font-medium text-teal-700 dark:text-teal-400">
+            Open to Senior Data Analyst, Business Analyst and Analytics roles.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a href={LINKS.github} target="_blank" rel="noreferrer"><Button variant="outline" className="gap-2"><Github className="h-4 w-4"/> GitHub</Button></a>
@@ -215,14 +263,16 @@ function About() {
         <Card className="md:col-span-2">
           <CardContent className="p-6">
             <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">
-              I’ve worked across analytics, quality, and data engineering in fast‑moving ops at Amazon and analytics at Altair. My sweet spot is
-              <span className="font-medium"> building clean data models, automated quality checks, and dashboards</span> that answer business questions right away.
-              I also enjoy prototyping ML (classification/forecasting) when it unlocks value quickly.
+              I currently lead analytics for jewellery merchandising at <span className="font-medium">Titan Company Ltd</span>,
+              after two years as a Data Analyst at <span className="font-medium">Amazon</span> and a data science internship at Altair Engineering.
+              My sweet spot is <span className="font-medium">inventory and merchandising analytics — sales velocity, stock ageing,
+              sell-through and demand analysis</span> — backed by automated KPI reporting, dashboards teams actually use,
+              and practical ML/GenAI when it unlocks value quickly. I also build and ship my own AI product, ResuCraft AI.
             </p>
             <ul className="mt-4 list-disc pl-5 text-neutral-700 dark:text-neutral-300 space-y-1">
-              <li>20%+ above benchmarks on SLA, productivity, and quality in LMAQ (RDR).</li>
-              <li>25% accuracy lift from automated SQL validations; 15% workflow efficiency gain.</li>
-              <li>95% resolution rate on 500+ manual audits of outliers & exceptions.</li>
+              <li>₹1.2 Cr excess-inventory opportunity and ₹2 Cr potential sales identified at Titan.</li>
+              <li>Inventory turnover up 12%; excess inventory exposure down 15%.</li>
+              <li>25% data-accuracy lift from automated SQL validations at Amazon; 15% operational efficiency gain.</li>
             </ul>
           </CardContent>
         </Card>
@@ -230,9 +280,10 @@ function About() {
           <CardHeader className="pb-2"><CardTitle className="text-base">Quick Stats</CardTitle></CardHeader>
           <CardContent className="p-6 pt-2">
             <div className="space-y-3 text-sm">
-              <div className="flex items-center gap-2"><LineChart className="h-4 w-4"/> 3+ years across Analytics/DE</div>
-              <div className="flex items-center gap-2"><FlaskConical className="h-4 w-4"/> ML: XGBoost, scikit‑learn</div>
-              <div className="flex items-center gap-2"><BarChart3 className="h-4 w-4"/> BI: QuickSight, Power BI, Tableau</div>
+              <div className="flex items-center gap-2"><LineChart className="h-4 w-4"/> 3+ years · Titan, Amazon, Altair</div>
+              <div className="flex items-center gap-2"><FlaskConical className="h-4 w-4"/> ML/GenAI: XGBoost, LangChain, LLM apps</div>
+              <div className="flex items-center gap-2"><BarChart3 className="h-4 w-4"/> BI: Power BI, QuickSight, Tableau</div>
+              <div className="flex items-center gap-2"><BadgeCheck className="h-4 w-4"/> M.Tech Big Data Analytics · PL-300</div>
             </div>
           </CardContent>
         </Card>
@@ -270,7 +321,7 @@ function Experience() {
     <Section id="experience" title="Experience">
       <div className="space-y-6">
         {experience.map((exp) => (
-          <Card key={exp.title} className="hover:shadow-lg transition-shadow">
+          <Card key={exp.title + exp.company} className="hover:shadow-lg transition-shadow">
             <CardHeader>
               <CardTitle className="text-xl flex flex-wrap items-center gap-2">
                 {exp.title} <span className="text-teal-600">@ {exp.company}</span>
@@ -309,11 +360,13 @@ function Projects() {
               <div className="flex flex-wrap gap-2">
                 {p.stack.map((s) => <Badge key={s} variant="outline">{s}</Badge>)}
               </div>
-              <div className="pt-1">
-                <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-teal-700 hover:underline">
-                  <ExternalLink className="h-4 w-4"/> View details
-                </a>
-              </div>
+              {p.link && (
+                <div className="pt-1">
+                  <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-teal-700 hover:underline">
+                    <ExternalLink className="h-4 w-4"/> {p.linkLabel || "View details"}
+                  </a>
+                </div>
+              )}
             </CardContent>
           </Card>
         ))}
@@ -322,32 +375,18 @@ function Projects() {
   );
 }
 
-function Dashboards() {
+function Impact() {
   return (
-    <Section id="dashboards" title="Live Dashboards">
-      <div className="grid md:grid-cols-2 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">RDR Program – Delivery Failures Overview</CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0">
-            <div className="aspect-video w-full rounded-xl overflow-hidden border">
-              {/* Replace src with a public embed (Tableau Public / Power BI / QuickSight SPICE via public URL if available) */}
-              <iframe title="Dashboard placeholder" className="w-full h-full" srcDoc={`<html><body style='margin:0;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif'><div>Embed your dashboard here</div></body></html>`} />
-            </div>
-            <p className="mt-3 text-sm text-neutral-500">Tip: Publish to Tableau Public / Power BI Public and paste the embed link here.</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Sales & Forecasting – Demo</CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0">
-            <div className="aspect-video w-full rounded-xl overflow-hidden border">
-              <iframe title="Forecast placeholder" className="w-full h-full" srcDoc={`<html><body style='margin:0;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif'><div>Embed another dashboard</div></body></html>`} />
-            </div>
-          </CardContent>
-        </Card>
+    <Section id="impact" title="Impact Highlights">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {impact.map((m) => (
+          <Card key={m.label} className="hover:shadow-lg transition-shadow">
+            <CardContent className="p-6">
+              <div className="text-3xl md:text-4xl font-bold text-teal-600">{m.value}</div>
+              <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300">{m.label}</p>
+            </CardContent>
+          </Card>
+        ))}
       </div>
     </Section>
   );
@@ -355,13 +394,13 @@ function Dashboards() {
 
 function Certs() {
   return (
-    <Section id="certs" title="Certifications">
+    <Section id="certs" title="Certifications & Education">
       <div className="grid md:grid-cols-2 gap-6">
         {certs.map((c) => (
           <Card key={c.name}>
             <CardContent className="p-6 flex items-center justify-between gap-3">
               <div className="text-sm md:text-base">{c.name}</div>
-              <Badge variant="secondary">Verified</Badge>
+              <Badge variant="secondary">{c.badge}</Badge>
             </CardContent>
           </Card>
         ))}
@@ -376,21 +415,23 @@ function Contact() {
       <div className="grid md:grid-cols-2 gap-6 items-center">
         <div className="space-y-4">
           <p className="text-neutral-700 dark:text-neutral-300">
-            Have a role or project where data accuracy and clarity matter? I’d love to help.
+            Hiring for a Senior Data Analyst, Business Analyst or Analytics role — or have a project where
+            inventory, merchandising or sales analytics can move the number? I’d love to talk.
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={LINKS.email}><Button className="gap-2"><Mail className="h-4 w-4"/> Email Me</Button></a>
             <a href={LINKS.linkedin} target="_blank" rel="noreferrer"><Button variant="outline" className="gap-2"><Linkedin className="h-4 w-4"/> LinkedIn</Button></a>
             <a href={LINKS.github} target="_blank" rel="noreferrer"><Button variant="outline" className="gap-2"><Github className="h-4 w-4"/> GitHub</Button></a>
+            <a href={LINKS.resume} target="_blank" rel="noreferrer"><Button variant="outline" className="gap-2"><Download className="h-4 w-4"/> Resume</Button></a>
           </div>
         </div>
         <Card className="border-dashed">
           <CardContent className="p-6 text-sm text-neutral-600 dark:text-neutral-400">
             <div className="flex items-start gap-3">
-              <Link2 className="h-5 w-5 mt-0.5"/>
+              <MapPin className="h-5 w-5 mt-0.5"/>
               <p>
-                Want a custom domain? Point <code>vishal.dev</code> (example) to your hosting and deploy this page via Vercel/Netlify.
-                Add analytics (Plausible/GA4) to track resume downloads and recruiter visits.
+                Bengaluru, India · Currently Senior Executive – Analytics at Titan Company Ltd (Jewellery Division).
+                Best reached by email or LinkedIn — I usually reply within a day.
               </p>
             </div>
           </CardContent>
@@ -409,12 +450,12 @@ export default function VishalPortfolio() {
       <Skills />
       <Experience />
       <Projects />
-      <Dashboards />
+      <Impact />
       <Certs />
       <Contact />
       <footer className="py-10 border-t border-neutral-200 dark:border-neutral-800 mt-10">
         <div className="max-w-6xl mx-auto px-4 text-sm text-neutral-500">
-          © {new Date().getFullYear()} Vishal Aradhya • Built with React, Tailwind & shadcn/ui
+          © {new Date().getFullYear()} Vishal Aradhya JC • Built with React, Tailwind & shadcn/ui
         </div>
       </footer>
     </div>
